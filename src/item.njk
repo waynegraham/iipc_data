@@ -1,0 +1,21 @@
+---
+layout: base.njk
+pagination:
+  data: oaiRecords
+  size: 1
+  alias: record
+permalink: "/items/{{ record.identifier | recordPathId }}/"
+eleventyComputed:
+  title: "{{ record.metadata.title[0] if record.metadata and record.metadata.title and record.metadata.title[0] else 'Untitled record' }}"
+  description: "{{ record.metadata.description[0] if record.metadata and record.metadata.description and record.metadata.description[0] else site.description }}"
+---
+{% set itemTitle = record.metadata.title[0] if record.metadata and record.metadata.title and record.metadata.title[0] else "Untitled record" %}
+{% set itemDescription = record.metadata.description[0] if record.metadata and record.metadata.description and record.metadata.description[0] else "No description available." %}
+
+<p><a href="/">Back to all records</a></p>
+<h1>{{ itemTitle }}</h1>
+<p>{{ itemDescription }}</p>
+
+<h2>Full record</h2>
+<pre>{{ record | json(2) }}</pre>
+

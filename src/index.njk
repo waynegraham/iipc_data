@@ -1,6 +1,35 @@
-﻿---
+---
 layout: base.njk
-title: Home
+title: Records
+pagination:
+  data: oaiRecords
+  size: 25
+  alias: records
+permalink: "{% if pagination.pageNumber == 0 %}/{% else %}/page/{{ pagination.pageNumber + 1 }}/{% endif %}"
 ---
 <h1>{{ site.title }}</h1>
 <p>{{ site.description }}</p>
+
+<p>Showing {{ records | length }} records on this page.</p>
+
+{% for record in records %}
+  {% set itemTitle = record.metadata.title[0] if record.metadata and record.metadata.title and record.metadata.title[0] else "Untitled record" %}
+  {% set itemDescription = record.metadata.description[0] if record.metadata and record.metadata.description and record.metadata.description[0] else "No description available." %}
+  {% set itemHref = "/items/" + (record.identifier | recordPathId) + "/" %}
+
+  <article>
+    <h2><a href="{{ itemHref }}">{{ itemTitle }}</a></h2>
+    <p>{{ itemDescription }}</p>
+  </article>
+{% endfor %}
+
+<nav aria-label="Pagination">
+  {% if pagination.href.previous %}
+    <a href="{{ pagination.href.previous }}">Previous</a>
+  {% endif %}
+  <span>Page {{ pagination.pageNumber + 1 }} of {{ pagination.pages | length }}</span>
+  {% if pagination.href.next %}
+    <a href="{{ pagination.href.next }}">Next</a>
+  {% endif %}
+</nav>
+

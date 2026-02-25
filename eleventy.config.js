@@ -2,6 +2,12 @@
 
 export default function (eleventyConfig) {
   eleventyConfig.addPlugin(HtmlBasePlugin);
+  eleventyConfig.addFilter("json", function (value, space = 2) {
+    return JSON.stringify(value, null, space);
+  });
+  eleventyConfig.addFilter("recordPathId", function (value) {
+    return encodeURIComponent(String(value)).replace(/%/g, "_");
+  });
 
   return {
     dir: {
