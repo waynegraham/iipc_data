@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "eleventy --serve",
-    "build": "eleventy"
+    "build": "eleventy",
+    "cache:oai": "node scripts/cache-oai.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0"
